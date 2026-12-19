@@ -7,8 +7,9 @@ from sklearn.metrics import classification_report, confusion_matrix, f1_score
 from data_prep import load_and_split, SEED
 
 # these settings will be the same as mlp-a
-LR = 0.001
-EPOCHS = 1000
+LR = 0.003
+EPOCHS = 3000
+PATIENCE = 300
 
 torch.manual_seed(SEED)
 np.random.seed(SEED)
@@ -64,6 +65,9 @@ for epoch in range(EPOCHS):
         best_val = val_loss.item()
         best_epoch = epoch + 1
         best_state = {k: v.clone() for k, v in model.state_dict().items()}
+    elif (epoch + 1) - best_epoch >= PATIENCE:
+        print(f"Early stopping at epoch {epoch + 1}")
+        break
 
     if (epoch + 1) % 100 == 0:
         print(f"epoch {epoch+1:4d}  train loss {loss.item():.4f}  val loss {val_loss.item():.4f}")
