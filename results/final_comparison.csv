@@ -1,0 +1,4 @@
+Model,Caught (TP),Missed (FN),False alarms (FP),TN,Precision,Recall,Macro-F1,Accuracy,Avg. precision
+Random Forest,19,32,2,1447,0.905,0.373,0.758,0.977,0.735
+MLP-A,47,4,120,1329,0.281,0.922,0.693,0.917,0.677
+MLP-B,44,7,102,1347,0.301,0.863,0.704,0.927,0.701
